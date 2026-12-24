@@ -152,9 +152,17 @@
       bottom: 0;
       width: 58%;
       height: 100%;
+      overflow: hidden;
+      border-radius: 0 30px 30px 0;
       pointer-events: none;
     }
-    .hero-art svg { width: 100%; height: 100%; }
+    .hero-art::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #f3eee3 0%, rgba(243,238,227,.72) 14%, transparent 48%);
+      content: "";
+    }
+    .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
     .hero-note {
       position: absolute;
       right: 28px;
@@ -231,22 +239,12 @@
     .car-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
     .car-visual {
       position: relative;
-      display: grid;
       height: 176px;
-      place-items: center;
       overflow: hidden;
       background: linear-gradient(145deg, var(--car-bg), #faf8f2);
     }
-    .car-visual::after {
-      position: absolute;
-      right: 12%;
-      bottom: 31px;
-      left: 12%;
-      height: 1px;
-      background: rgba(24,37,31,.13);
-      content: "";
-    }
-    .car-visual svg { position: relative; z-index: 1; width: 90%; height: 88%; }
+    .car-visual > img { width: 100%; height: 100%; object-fit: cover; }
+    .car-visual > svg { display: block; width: 100%; height: 100%; }
     .category-tag {
       position: absolute;
       top: 13px;
@@ -346,6 +344,7 @@
     .total-box span { color: var(--muted); font-size: 12px; }
     .total-box strong { font-size: 20px; letter-spacing: -.04em; }
     .submit-button { width: 100%; margin-top: 13px; }
+    .booking-disclosure { margin: 11px 0 0; color: var(--muted); font-size: 11px; }
     .message { margin: 12px 0 0; padding: 11px 12px; border-radius: 11px; font-size: 12px; }
     .message:empty { display: none; }
     .message-success { background: #eaf3ec; color: #235c38; }
@@ -525,109 +524,38 @@
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">A simpler way to get there</p>
-          <h1 id="hero-title">The road<br>is <span>yours.</span></h1>
+          <h1 id="hero-title">Your trip.<br><span>Done right.</span></h1>
           <p class="hero-subtitle">Drive Your Journey with Comfort &amp; Safety</p>
-          <p class="hero-description">Find a car that fits your plans. See the full price up front, then book in just a few simple steps.</p>
+          <p class="hero-description">Choose a car, add your trip details, and see the full price before you save your booking.</p>
           <div class="hero-actions">
-            <a class="button" href="#cars">Explore the cars <span aria-hidden="true">→</span></a>
-            <a class="button button-light" href="#about">Get to know us</a>
+            <a class="button" href="#book">Start your booking <span aria-hidden="true">→</span></a>
+            <a class="button button-light" href="#cars">Browse cars</a>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 700 510" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="sky" x1="350" y1="0" x2="350" y2="510" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#E9C995" stop-opacity=".08"/>
-                <stop offset=".72" stop-color="#D6B884" stop-opacity=".3"/>
-                <stop offset="1" stop-color="#667B66" stop-opacity=".16"/>
-              </linearGradient>
-              <linearGradient id="carbody" x1="178" y1="295" x2="555" y2="407" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#314D3E"/>
-                <stop offset="1" stop-color="#172D23"/>
-              </linearGradient>
-              <linearGradient id="window" x1="314" y1="267" x2="403" y2="325" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#DFE5DB"/>
-                <stop offset="1" stop-color="#9EADA1"/>
-              </linearGradient>
-            </defs>
-            <path d="M0 0h700v510H0z" fill="url(#sky)"/>
-            <circle cx="521" cy="112" r="43" fill="#F6DCA9" fill-opacity=".7"/>
-            <path d="M300 236c55-91 103-115 147-125 65-14 139 42 253 12v178H300v-65Z" fill="#C2B28F" fill-opacity=".25"/>
-            <path d="M367 266c76-104 133-104 195-106 49-2 81 20 138 10v139H367v-43Z" fill="#687968" fill-opacity=".22"/>
-            <path d="M0 333c88-46 165-44 257-17 98 29 163 31 258-6 67-26 125-25 185-11v111H0V333Z" fill="#87927B" fill-opacity=".28"/>
-            <path d="M0 383c150-45 265-30 365 0 133 40 216 26 335-13v140H0V383Z" fill="#687D6C" fill-opacity=".3"/>
-            <path d="M0 451c186-26 324-27 462-2 105 19 170 15 238-1v62H0v-59Z" fill="#E8DDC7" fill-opacity=".75"/>
-            <ellipse cx="375" cy="408" rx="246" ry="24" fill="#17291F" fill-opacity=".18"/>
-            <path d="m163 354 23-42c8-15 18-25 36-30l93-26c17-5 34-6 51-3l84 17c18 4 31 14 42 28l31 43 37 12c15 5 22 14 22 29v19c0 13-9 21-22 21h-19a57 57 0 0 0-112 0H277a57 57 0 0 0-112 0h-22c-16 0-25-9-25-24v-20c0-14 9-22 25-26l20-4Z" fill="url(#carbody)"/>
-            <path d="m209 309 22-34c5-8 11-12 22-15l75-20 1 63-120 6Z" fill="url(#window)"/>
-            <path d="m342 239 26-1c10 0 19 1 29 3l53 12c9 2 16 8 22 15l28 39H342v-68Z" fill="url(#window)"/>
-            <path d="M329 242v68m6 1v43M467 270l19 37" stroke="#223A2F" stroke-width="6"/>
-            <path d="M125 367c13-6 30-9 45-10m346 2 51 12" stroke="#F0C77E" stroke-width="8" stroke-linecap="round"/>
-            <path d="M182 376h-25m343 0h41" stroke="#D7E2D7" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="221" cy="416" r="44" fill="#17231D"/>
-            <circle cx="221" cy="416" r="25" fill="#D4D0C4"/>
-            <circle cx="221" cy="416" r="13" fill="#869087"/>
-            <circle cx="502" cy="416" r="44" fill="#17231D"/>
-            <circle cx="502" cy="416" r="25" fill="#D4D0C4"/>
-            <circle cx="502" cy="416" r="13" fill="#869087"/>
-            <path d="M272 398h184" stroke="#789080" stroke-opacity=".38" stroke-width="2"/>
-          </svg>
+          <img src="Toyota%20Land%20Cruiser.jpg" alt="">
         </div>
-        <div class="hero-note"><span>Daily rates from</span><strong>ETB 1,600</strong><small>Clear prices. No surprises.</small></div>
+        <div class="hero-note"><span>Daily rates from</span><strong>ETB 1,600</strong><small>See your total before saving</small></div>
       </section>
 
       <div class="quick-facts" aria-label="At a glance">
         <div class="fact"><strong>6 cars</strong><span>Ready for your plans</span></div>
         <div class="fact"><strong>3 types</strong><span>Choose what fits</span></div>
-        <div class="fact"><strong>One clear price</strong><span>Know your total before booking</span></div>
+        <div class="fact"><strong>One clear price</strong><span>See your total before saving</span></div>
       </div>
-
-      <section class="section" id="cars" aria-labelledby="cars-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Find your fit</p>
-            <h2 id="cars-title">Cars for every kind of day.</h2>
-            <p class="section-lead">From easy city drives to room for the whole family, pick a ride that feels right.</p>
-          </div>
-          <a class="quiet-link" href="#book">Already know what you want? Book a car ↓</a>
-        </div>
-        <div class="filters" id="categoryFilters" role="group" aria-label="Filter cars by category">
-          <button class="filter-button" type="button" data-category="All" aria-pressed="true">All Cars</button>
-          <button class="filter-button" type="button" data-category="Sedan" aria-pressed="false">Sedan</button>
-          <button class="filter-button" type="button" data-category="SUV" aria-pressed="false">SUV</button>
-          <button class="filter-button" type="button" data-category="Economy" aria-pressed="false">Economy</button>
-        </div>
-        <div class="car-grid" id="carGrid" aria-live="polite"></div>
-      </section>
-
-      <section class="section" id="about" aria-labelledby="about-title">
-        <div class="about-panel">
-          <div>
-            <p class="eyebrow">A little about us</p>
-            <h2 id="about-title">Good journeys start with a good car.</h2>
-            <p>We provide clean, reliable, and affordable rental vehicles for city trips, family travel, and business journeys. Compare your options, check the cost, and keep your booking right here on your device.</p>
-          </div>
-          <div class="about-values" aria-label="What to expect">
-            <div class="value"><strong>Simple choices</strong><span>Six cars, clearly compared</span></div>
-            <div class="value"><strong>Up-front totals</strong><span>Daily rate × rental days</span></div>
-            <div class="value"><strong>Easy to manage</strong><span>View or cancel your bookings</span></div>
-            <div class="value"><strong>Works offline</strong><span>No accounts or installation</span></div>
-          </div>
-        </div>
-      </section>
 
       <section class="booking-section" id="book" aria-labelledby="booking-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Make it yours</p>
-            <h2 id="booking-title">Your trip, your way.</h2>
-            <p class="section-lead">Tell us a little about your trip. Your total updates as you choose.</p>
+            <p class="eyebrow">Start here</p>
+            <h2 id="booking-title">Book your next ride.</h2>
+            <p class="section-lead">Choose a car and trip dates. We’ll calculate your total before you save.</p>
           </div>
         </div>
         <div class="booking-layout">
           <section class="panel" aria-labelledby="form-title">
             <div class="panel-heading">
-              <div><h2 id="form-title">Book a car</h2><p>Fill in the details to save your reservation.</p></div>
+              <div><h2 id="form-title">Your trip details</h2><p>Everything you need, in one simple form.</p></div>
               <span class="step-icon" aria-hidden="true">01</span>
             </div>
             <div id="storageNotice" class="message message-warning" role="status" hidden></div>
@@ -662,6 +590,7 @@
               </div>
               <button class="button submit-button" id="submitBooking" type="submit">Save my booking <span aria-hidden="true">→</span></button>
               <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+              <p class="booking-disclosure">Bookings stay in this browser on this device. This demo does not send email or take payments.</p>
             </form>
           </section>
 
@@ -672,6 +601,40 @@
             </div>
             <div id="bookingList" class="booking-list" aria-live="polite"></div>
           </section>
+        </div>
+      </section>
+
+      <section class="section" id="cars" aria-labelledby="cars-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Find your fit</p>
+            <h2 id="cars-title">Cars for every kind of day.</h2>
+            <p class="section-lead">From easy city drives to room for the whole family, pick a ride that feels right.</p>
+          </div>
+          <a class="quiet-link" href="#book">Already know what you want? Book a car ↓</a>
+        </div>
+        <div class="filters" id="categoryFilters" role="group" aria-label="Filter cars by category">
+          <button class="filter-button" type="button" data-category="All" aria-pressed="true">All Cars</button>
+          <button class="filter-button" type="button" data-category="Sedan" aria-pressed="false">Sedan</button>
+          <button class="filter-button" type="button" data-category="SUV" aria-pressed="false">SUV</button>
+          <button class="filter-button" type="button" data-category="Economy" aria-pressed="false">Economy</button>
+        </div>
+        <div class="car-grid" id="carGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="about-panel">
+          <div>
+            <p class="eyebrow">A little about us</p>
+            <h2 id="about-title">Good journeys start with a good car.</h2>
+            <p>We provide clean, reliable, and affordable rental vehicles for city trips, family travel, and business journeys. Compare the fleet, see your rental cost upfront, and save a booking record right in your browser.</p>
+          </div>
+          <div class="about-values" aria-label="What to expect">
+            <div class="value"><strong>Simple choices</strong><span>Six cars, clearly compared</span></div>
+            <div class="value"><strong>Up-front totals</strong><span>Daily rate × rental days</span></div>
+            <div class="value"><strong>Easy to manage</strong><span>View or cancel your bookings</span></div>
+            <div class="value"><strong>Works offline</strong><span>No accounts or installation</span></div>
+          </div>
         </div>
       </section>
 
@@ -695,7 +658,7 @@
   <footer class="wrap">
     <div class="footer-inner">
       <strong>Car Rental System · Group Project · Meki Catholic School · 2026</strong>
-      <span class="setup-note">Easy setup: open this file in any web browser. No install or internet needed.</span>
+      <span class="setup-note">Easy setup: keep this file and its photos together, then open index.html in a browser. No install or internet needed.</span>
     </div>
   </footer>
 
@@ -705,12 +668,12 @@
 
       const STORAGE_KEY = "car_rental_bookings_v1";
       const cars = [
-        { id: "corolla", name: "Toyota Corolla", category: "Sedan", seats: 5, transmission: "Automatic", rate: 2500, color: "#486f59", bg: "#e7eee7", shape: "sedan" },
-        { id: "elantra", name: "Hyundai Elantra", category: "Sedan", seats: 5, transmission: "Automatic", rate: 2800, color: "#a9afb0", bg: "#e9ebeb", shape: "sedan" },
-        { id: "land-cruiser", name: "Toyota Land Cruiser", category: "SUV", seats: 7, transmission: "Automatic", rate: 6500, color: "#b6a47c", bg: "#eee9dd", shape: "suv" },
-        { id: "vitara", name: "Suzuki Vitara", category: "SUV", seats: 5, transmission: "Manual", rate: 4200, color: "#718c96", bg: "#e6edef", shape: "suv" },
+        { id: "corolla", name: "Toyota Corolla", category: "Sedan", seats: 5, transmission: "Automatic", rate: 2500, color: "#486f59", bg: "#e7eee7", shape: "sedan", image: "Toyota%20Corolla.jpg" },
+        { id: "elantra", name: "Hyundai Elantra", category: "Sedan", seats: 5, transmission: "Automatic", rate: 2800, color: "#a9afb0", bg: "#e9ebeb", shape: "sedan", image: "Hyundai%20Elantra.jpg" },
+        { id: "land-cruiser", name: "Toyota Land Cruiser", category: "SUV", seats: 7, transmission: "Automatic", rate: 6500, color: "#b6a47c", bg: "#eee9dd", shape: "suv", image: "Toyota%20Land%20Cruiser.jpg" },
+        { id: "vitara", name: "Suzuki Vitara", category: "SUV", seats: 5, transmission: "Manual", rate: 4200, color: "#718c96", bg: "#e6edef", shape: "suv", image: "Suzuki%20Vitara.jpg" },
         { id: "swift", name: "Suzuki Swift", category: "Economy", seats: 5, transmission: "Manual", rate: 1800, color: "#c97850", bg: "#f2e7de", shape: "compact" },
-        { id: "vitz", name: "Toyota Vitz", category: "Economy", seats: 5, transmission: "Automatic", rate: 1600, color: "#b8a452", bg: "#f0eddd", shape: "compact" }
+        { id: "vitz", name: "Toyota Vitz", category: "Economy", seats: 5, transmission: "Automatic", rate: 1600, color: "#b8a452", bg: "#f0eddd", shape: "compact", image: "Price-of-Vitz-cars.jpg", imageAlt: "Cars from a Toyota Vitz rental fleet" }
       ];
 
       const carGrid = document.getElementById("carGrid");
@@ -757,7 +720,9 @@
           <article class="car-card">
             <div class="car-visual" style="--car-bg:${car.bg}">
               <span class="category-tag">${car.category}</span>
-              ${vehicleIllustration(car)}
+              ${car.image
+                ? `<img src="${car.image}" alt="${escapeHTML(car.imageAlt || car.name)}" loading="lazy" decoding="async">`
+                : vehicleIllustration(car)}
             </div>
             <div class="car-content">
               <div class="car-heading">
