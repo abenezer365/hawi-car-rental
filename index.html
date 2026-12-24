@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Browse six dependable rental cars, estimate your trip, and manage your booking — all in one simple offline-friendly page.">
+  <title>Car Rental System — Drive your journey</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18251f;
+      --muted: #68736d;
+      --paper: #f6f4ef;
+      --white: #fffefa;
+      --line: #e8e6df;
+      --green: #203b31;
+      --green-dark: #14291f;
+      --amber: #e9a641;
+      --amber-light: #f6e8cf;
+      --red: #a33b31;
+      --shadow: 0 18px 55px rgba(24, 37, 31, .07);
+      --radius: 22px;
+      font-family: "Arial", "Helvetica Neue", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #bd7c20;
+      outline-offset: 3px;
+    }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--green);
+      color: white;
+    }
+    .brand-copy { display: grid; line-height: 1.12; }
+    .brand-copy strong { font-size: 13px; letter-spacing: .11em; }
+    .brand-copy span { margin-top: 5px; color: var(--muted); font-size: 11px; letter-spacing: .07em; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      color: #46544c;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: #a56611; }
+    .nav-links .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+    }
+    .nav-cta:hover { background: var(--green-dark); color: white !important; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 505px;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 30px;
+      background:
+        radial-gradient(ellipse at 81% 30%, rgba(243, 203, 137, .3), transparent 36%),
+        linear-gradient(128deg, #fffefa 5%, #f3eee3 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero-copy { position: relative; z-index: 1; padding: 66px 0 66px 65px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: #886126;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 24px; height: 2px; background: var(--amber); content: ""; }
+    h1 {
+      max-width: 560px;
+      margin: 0;
+      font-size: clamp(50px, 5.8vw, 74px);
+      font-weight: 850;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+    h1 span { color: #9a6827; }
+    .hero-subtitle { margin: 19px 0 0; color: var(--green); font-size: 17px; font-weight: 700; }
+    .hero-description { max-width: 390px; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 27px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button-light { background: white; color: var(--green); box-shadow: inset 0 0 0 1px var(--line); }
+    .button-light:hover { background: #f4f1e9; }
+    .hero-art {
+      position: absolute;
+      right: -10px;
+      bottom: 0;
+      width: 58%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero-art svg { width: 100%; height: 100%; }
+    .hero-note {
+      position: absolute;
+      right: 28px;
+      bottom: 27px;
+      z-index: 1;
+      padding: 13px 17px;
+      border: 1px solid rgba(255,255,255,.76);
+      border-radius: 15px;
+      background: rgba(255,254,250,.9);
+      box-shadow: 0 9px 30px rgba(24,37,31,.1);
+      backdrop-filter: blur(8px);
+    }
+    .hero-note span { display: block; color: var(--muted); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+    .hero-note strong { display: block; margin-top: 2px; font-size: 19px; letter-spacing: -.04em; }
+    .hero-note small { color: var(--muted); font-size: 11px; }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin: 25px 0 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--line);
+    }
+    .fact { padding: 17px 20px; background: var(--white); }
+    .fact strong { display: block; font-size: 20px; letter-spacing: -.04em; }
+    .fact span { color: var(--muted); font-size: 11px; }
+
+    .section { padding-top: 92px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 25px;
+    }
+    .section-heading .eyebrow { margin-bottom: 9px; }
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 820;
+      letter-spacing: -.065em;
+      line-height: 1.05;
+    }
+    .section-lead { max-width: 460px; margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+    .quiet-link { color: var(--green); font-size: 13px; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 19px; }
+    .filter-button {
+      min-height: 39px;
+      padding: 0 17px;
+      border: 1px solid #deddd5;
+      border-radius: 999px;
+      background: transparent;
+      color: #546057;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .filter-button:hover { border-color: var(--green); color: var(--green); }
+    .filter-button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+    .car-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .car-card {
+      overflow: hidden;
+      border: 1px solid #e8e5dc;
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 7px 25px rgba(24,37,31,.035);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .car-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .car-visual {
+      position: relative;
+      display: grid;
+      height: 176px;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--car-bg), #faf8f2);
+    }
+    .car-visual::after {
+      position: absolute;
+      right: 12%;
+      bottom: 31px;
+      left: 12%;
+      height: 1px;
+      background: rgba(24,37,31,.13);
+      content: "";
+    }
+    .car-visual svg { position: relative; z-index: 1; width: 90%; height: 88%; }
+    .category-tag {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      z-index: 2;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,.68);
+      border-radius: 999px;
+      background: rgba(255,254,250,.83);
+      color: #46544c;
+      font-size: 10px;
+      font-weight: 750;
+    }
+    .car-content { padding: 17px 18px 18px; }
+    .car-heading { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+    .car-heading h3 { margin: 0; font-size: 18px; letter-spacing: -.045em; }
+    .price { flex: none; text-align: right; }
+    .price strong { display: block; font-size: 15px; letter-spacing: -.04em; }
+    .price span { color: var(--muted); font-size: 10px; }
+    .car-specs { display: flex; flex-wrap: wrap; gap: 8px 15px; margin: 12px 0 16px; color: var(--muted); font-size: 11px; }
+    .car-spec { display: inline-flex; align-items: center; gap: 5px; }
+    .car-card .button { width: 100%; min-height: 42px; font-size: 12px; }
+    .no-cars { grid-column: 1 / -1; padding: 30px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); text-align: center; }
+
+    .about-panel {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 45px;
+      padding: 37px 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+    .about-panel h2 { font-size: clamp(31px, 3.3vw, 42px); }
+    .about-panel p { max-width: 510px; margin: 13px 0 0; color: var(--muted); font-size: 14px; }
+    .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .value {
+      min-height: 86px;
+      padding: 14px;
+      border-radius: 15px;
+      background: #f5f3ed;
+    }
+    .value strong { display: block; font-size: 14px; }
+    .value span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+
+    .booking-section { padding-top: 86px; }
+    .booking-layout { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); gap: 18px; align-items: start; }
+    .panel {
+      min-width: 0;
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 8px 30px rgba(24,37,31,.035);
+    }
+    .panel-heading { display: flex; align-items: start; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+    .panel-heading h2 { font-size: 27px; }
+    .panel-heading p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .step-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: none;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--amber-light);
+      color: #815a22;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+    .field { min-width: 0; }
+    .field-wide { grid-column: 1 / -1; }
+    .field label { display: block; margin-bottom: 6px; color: #39463e; font-size: 11px; font-weight: 750; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 45px;
+      padding: 0 12px;
+      border: 1px solid #dfded7;
+      border-radius: 11px;
+      background: white;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .field input::placeholder { color: #929992; }
+    .total-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 17px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: #f3f1e9;
+    }
+    .total-box span { color: var(--muted); font-size: 12px; }
+    .total-box strong { font-size: 20px; letter-spacing: -.04em; }
+    .submit-button { width: 100%; margin-top: 13px; }
+    .message { margin: 12px 0 0; padding: 11px 12px; border-radius: 11px; font-size: 12px; }
+    .message:empty { display: none; }
+    .message-success { background: #eaf3ec; color: #235c38; }
+    .message-error { background: #fae9e6; color: #8a2e25; }
+    .message-warning { margin: 0 0 17px; background: #fff3dc; color: #765212; }
+
+    .booking-list { display: grid; gap: 10px; }
+    .booking-item {
+      padding: 14px;
+      border: 1px solid #eceae3;
+      border-radius: 15px;
+      background: #fffefa;
+    }
+    .booking-top { display: flex; justify-content: space-between; gap: 12px; }
+    .booking-top h3 { overflow-wrap: anywhere; margin: 0; font-size: 14px; }
+    .booking-total { flex: none; font-size: 13px; font-weight: 800; }
+    .booking-meta { margin: 6px 0 10px; color: var(--muted); font-size: 11px; }
+    .cancel-button {
+      padding: 5px 0;
+      border: 0;
+      background: transparent;
+      color: var(--red);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 750;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .empty-bookings {
+      display: grid;
+      min-height: 160px;
+      place-items: center;
+      padding: 22px;
+      border: 1px dashed #dcdad1;
+      border-radius: 15px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 30px;
+      align-items: center;
+      padding: 34px 38px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(233,166,65,.19), transparent 38%),
+        var(--green);
+      color: white;
+    }
+    .contact-card .eyebrow { color: #f0c578; }
+    .contact-card h2 { font-size: clamp(32px, 4vw, 45px); }
+    .contact-card p { max-width: 490px; margin: 10px 0 0; color: #d3ddd5; font-size: 13px; }
+    .contact-details { display: grid; gap: 11px; }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 13px;
+      background: rgba(255,255,255,.06);
+    }
+    .contact-detail > span:first-child {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      flex: none;
+      place-items: center;
+      border-radius: 9px;
+      background: rgba(255,255,255,.12);
+      color: #f0c578;
+      font-size: 13px;
+    }
+    .contact-detail small { display: block; color: #b9c8be; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .contact-detail strong, .contact-detail a { color: white; font-size: 12px; font-weight: 650; text-decoration: none; }
+    .contact-detail a:hover { text-decoration: underline; }
+
+    footer { padding: 25px 0 31px; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; border-top: 1px solid var(--line); padding-top: 18px; }
+    .footer-inner strong { color: var(--ink); }
+    .setup-note { color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .hero { min-height: 470px; }
+      .hero-copy { padding-left: 42px; }
+      .hero-art { right: -50px; width: 63%; }
+      .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-panel { gap: 25px; padding: 30px; }
+      .booking-layout { grid-template-columns: 1fr 1fr; }
+      .panel { padding: 22px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 30px, 500px); }
+      .topbar { min-height: 70px; }
+      .brand-copy strong { font-size: 11px; }
+      .brand-copy span { font-size: 9px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 11px; }
+      .nav-links a:nth-child(1), .nav-links a:nth-child(2) { display: none; }
+      .nav-links .nav-cta { padding: 10px 13px; }
+      .hero { min-height: 620px; grid-template-columns: 1fr; align-items: start; border-radius: 24px; }
+      .hero-copy { padding: 38px 25px 0; }
+      h1 { max-width: 390px; font-size: clamp(53px, 14vw, 74px); }
+      .hero-subtitle { max-width: 300px; font-size: 15px; }
+      .hero-description { max-width: 320px; font-size: 13px; }
+      .hero-art { right: -28px; bottom: 0; width: 111%; height: 47%; }
+      .hero-note { right: 15px; bottom: 14px; padding: 10px 13px; }
+      .hero-note strong { font-size: 16px; }
+      .quick-facts { margin-top: 15px; }
+      .fact { padding: 13px 10px; }
+      .fact strong { font-size: 16px; }
+      .fact span { font-size: 9px; }
+      .section { padding-top: 66px; }
+      .section-heading { display: block; }
+      .section-heading > .quiet-link { display: inline-block; margin-top: 14px; }
+      .car-grid { gap: 11px; }
+      .car-visual { height: 132px; }
+      .car-content { padding: 12px; }
+      .car-heading { display: block; }
+      .car-heading h3 { font-size: 15px; }
+      .price { display: flex; align-items: baseline; gap: 4px; margin-top: 4px; text-align: left; }
+      .price strong { font-size: 13px; }
+      .price span { font-size: 9px; }
+      .car-specs { gap: 5px 9px; margin: 9px 0 12px; font-size: 10px; }
+      .car-card .button { min-height: 38px; padding: 0 8px; font-size: 10px; }
+      .category-tag { top: 8px; left: 8px; padding: 5px 8px; font-size: 9px; }
+      .about-panel { grid-template-columns: 1fr; gap: 20px; padding: 23px; }
+      .about-values { gap: 8px; }
+      .value { min-height: 78px; padding: 12px; }
+      .booking-section { padding-top: 65px; }
+      .booking-layout { grid-template-columns: 1fr; }
+      .panel { padding: 21px; }
+      .contact-card { grid-template-columns: 1fr; gap: 23px; padding: 26px 22px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 370px) {
+      .wrap { width: calc(100% - 22px); }
+      .brand { gap: 8px; }
+      .brand-copy strong { letter-spacing: .06em; }
+      .hero-copy { padding-inline: 19px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-wide { grid-column: auto; }
+      .car-grid { grid-template-columns: 1fr; }
+      .car-visual { height: 170px; }
+      .car-heading { display: flex; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home" aria-label="Car Rental System home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+          <path d="m4 13 1.6-4.4a2 2 0 0 1 1.9-1.3h9a2 2 0 0 1 1.9 1.3L20 13v5h-2v-2H6v2H4v-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M6 13h12M7.5 10h9M7.3 14.6h.1m9.2 0h.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-copy"><strong>CAR RENTAL SYSTEM</strong><span>MEKI · ETHIOPIA</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#cars">Our cars</a>
+      <a href="#book" class="nav-cta">Book a car <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A simpler way to get there</p>
+          <h1 id="hero-title">The road<br>is <span>yours.</span></h1>
+          <p class="hero-subtitle">Drive Your Journey with Comfort &amp; Safety</p>
+          <p class="hero-description">Find a car that fits your plans. See the full price up front, then book in just a few simple steps.</p>
+          <div class="hero-actions">
+            <a class="button" href="#cars">Explore the cars <span aria-hidden="true">→</span></a>
+            <a class="button button-light" href="#about">Get to know us</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 700 510" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky" x1="350" y1="0" x2="350" y2="510" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E9C995" stop-opacity=".08"/>
+                <stop offset=".72" stop-color="#D6B884" stop-opacity=".3"/>
+                <stop offset="1" stop-color="#667B66" stop-opacity=".16"/>
+              </linearGradient>
+              <linearGradient id="carbody" x1="178" y1="295" x2="555" y2="407" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#314D3E"/>
+                <stop offset="1" stop-color="#172D23"/>
+              </linearGradient>
+              <linearGradient id="window" x1="314" y1="267" x2="403" y2="325" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DFE5DB"/>
+                <stop offset="1" stop-color="#9EADA1"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0h700v510H0z" fill="url(#sky)"/>
+            <circle cx="521" cy="112" r="43" fill="#F6DCA9" fill-opacity=".7"/>
+            <path d="M300 236c55-91 103-115 147-125 65-14 139 42 253 12v178H300v-65Z" fill="#C2B28F" fill-opacity=".25"/>
+            <path d="M367 266c76-104 133-104 195-106 49-2 81 20 138 10v139H367v-43Z" fill="#687968" fill-opacity=".22"/>
+            <path d="M0 333c88-46 165-44 257-17 98 29 163 31 258-6 67-26 125-25 185-11v111H0V333Z" fill="#87927B" fill-opacity=".28"/>
+            <path d="M0 383c150-45 265-30 365 0 133 40 216 26 335-13v140H0V383Z" fill="#687D6C" fill-opacity=".3"/>
+            <path d="M0 451c186-26 324-27 462-2 105 19 170 15 238-1v62H0v-59Z" fill="#E8DDC7" fill-opacity=".75"/>
+            <ellipse cx="375" cy="408" rx="246" ry="24" fill="#17291F" fill-opacity=".18"/>
+            <path d="m163 354 23-42c8-15 18-25 36-30l93-26c17-5 34-6 51-3l84 17c18 4 31 14 42 28l31 43 37 12c15 5 22 14 22 29v19c0 13-9 21-22 21h-19a57 57 0 0 0-112 0H277a57 57 0 0 0-112 0h-22c-16 0-25-9-25-24v-20c0-14 9-22 25-26l20-4Z" fill="url(#carbody)"/>
+            <path d="m209 309 22-34c5-8 11-12 22-15l75-20 1 63-120 6Z" fill="url(#window)"/>
+            <path d="m342 239 26-1c10 0 19 1 29 3l53 12c9 2 16 8 22 15l28 39H342v-68Z" fill="url(#window)"/>
+            <path d="M329 242v68m6 1v43M467 270l19 37" stroke="#223A2F" stroke-width="6"/>
+            <path d="M125 367c13-6 30-9 45-10m346 2 51 12" stroke="#F0C77E" stroke-width="8" stroke-linecap="round"/>
+            <path d="M182 376h-25m343 0h41" stroke="#D7E2D7" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="221" cy="416" r="44" fill="#17231D"/>
+            <circle cx="221" cy="416" r="25" fill="#D4D0C4"/>
+            <circle cx="221" cy="416" r="13" fill="#869087"/>
+            <circle cx="502" cy="416" r="44" fill="#17231D"/>
+            <circle cx="502" cy="416" r="25" fill="#D4D0C4"/>
+            <circle cx="502" cy="416" r="13" fill="#869087"/>
+            <path d="M272 398h184" stroke="#789080" stroke-opacity=".38" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="hero-note"><span>Daily rates from</span><strong>ETB 1,600</strong><small>Clear prices. No surprises.</small></div>
+      </section>
+
+      <div class="quick-facts" aria-label="At a glance">
+        <div class="fact"><strong>6 cars</strong><span>Ready for your plans</span></div>
+        <div class="fact"><strong>3 types</strong><span>Choose what fits</span></div>
+        <div class="fact"><strong>One clear price</strong><span>Know your total before booking</span></div>
+      </div>
+
+      <section class="section" id="cars" aria-labelledby="cars-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Find your fit</p>
+            <h2 id="cars-title">Cars for every kind of day.</h2>
+            <p class="section-lead">From easy city drives to room for the whole family, pick a ride that feels right.</p>
+          </div>
+          <a class="quiet-link" href="#book">Already know what you want? Book a car ↓</a>
+        </div>
+        <div class="filters" id="categoryFilters" role="group" aria-label="Filter cars by category">
+          <button class="filter-button" type="button" data-category="All" aria-pressed="true">All Cars</button>
+          <button class="filter-button" type="button" data-category="Sedan" aria-pressed="false">Sedan</button>
+          <button class="filter-button" type="button" data-category="SUV" aria-pressed="false">SUV</button>
+          <button class="filter-button" type="button" data-category="Economy" aria-pressed="false">Economy</button>
+        </div>
+        <div class="car-grid" id="carGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="about-panel">
+          <div>
+            <p class="eyebrow">A little about us</p>
+            <h2 id="about-title">Good journeys start with a good car.</h2>
+            <p>We provide clean, reliable, and affordable rental vehicles for city trips, family travel, and business journeys. Compare your options, check the cost, and keep your booking right here on your device.</p>
+          </div>
+          <div class="about-values" aria-label="What to expect">
+            <div class="value"><strong>Simple choices</strong><span>Six cars, clearly compared</span></div>
+            <div class="value"><strong>Up-front totals</strong><span>Daily rate × rental days</span></div>
+            <div class="value"><strong>Easy to manage</strong><span>View or cancel your bookings</span></div>
+            <div class="value"><strong>Works offline</strong><span>No accounts or installation</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-section" id="book" aria-labelledby="booking-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Make it yours</p>
+            <h2 id="booking-title">Your trip, your way.</h2>
+            <p class="section-lead">Tell us a little about your trip. Your total updates as you choose.</p>
+          </div>
+        </div>
+        <div class="booking-layout">
+          <section class="panel" aria-labelledby="form-title">
+            <div class="panel-heading">
+              <div><h2 id="form-title">Book a car</h2><p>Fill in the details to save your reservation.</p></div>
+              <span class="step-icon" aria-hidden="true">01</span>
+            </div>
+            <div id="storageNotice" class="message message-warning" role="status" hidden></div>
+            <form id="bookingForm">
+              <div class="form-grid">
+                <div class="field field-wide">
+                  <label for="customerName">Full name</label>
+                  <input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="e.g. Hana Bekele" required maxlength="80">
+                </div>
+                <div class="field field-wide">
+                  <label for="customerPhone">Phone number</label>
+                  <input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" placeholder="e.g. +251 91 234 5678" maxlength="24" required>
+                </div>
+                <div class="field field-wide">
+                  <label for="carSelect">Choose your car</label>
+                  <select id="carSelect" name="carSelect" required>
+                    <option value="">Select a car</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pickupDate">Pickup date</label>
+                  <input id="pickupDate" name="pickupDate" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="rentalDays">Number of days</label>
+                  <input id="rentalDays" name="rentalDays" type="number" min="1" max="365" value="1" required>
+                </div>
+              </div>
+              <div class="total-box" aria-live="polite">
+                <span>Estimated total</span>
+                <strong id="estimatedTotal">Choose a car</strong>
+              </div>
+              <button class="button submit-button" id="submitBooking" type="submit">Save my booking <span aria-hidden="true">→</span></button>
+              <p id="formMessage" class="message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="panel" aria-labelledby="bookings-title">
+            <div class="panel-heading">
+              <div><h2 id="bookings-title">My bookings</h2><p>Your saved reservations on this device.</p></div>
+              <span class="step-icon" aria-hidden="true">02</span>
+            </div>
+            <div id="bookingList" class="booking-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Here to help</p>
+            <h2 id="contact-title">Questions? Let's talk.</h2>
+            <p>We’re happy to help you find the right car for your next trip. Contact details below are easy to update for your group.</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-detail"><span aria-hidden="true">@</span><span><small>Email</small><a href="mailto:info@carrental.example">info@carrental.example</a></span></div>
+            <div class="contact-detail"><span aria-hidden="true">⌖</span><span><small>Location</small><strong>Meki, Ethiopia</strong></span></div>
+            <div class="contact-detail"><span aria-hidden="true">☎</span><span><small>Phone</small><strong>Add your group's contact number</strong></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-inner">
+      <strong>Car Rental System · Group Project · Meki Catholic School · 2026</strong>
+      <span class="setup-note">Easy setup: open this file in any web browser. No install or internet needed.</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "car_rental_bookings_v1";
+      const cars = [
+        { id: "corolla", name: "Toyota Corolla", category: "Sedan", seats: 5, transmission: "Automatic", rate: 2500, color: "#486f59", bg: "#e7eee7", shape: "sedan" },
+        { id: "elantra", name: "Hyundai Elantra", category: "Sedan", seats: 5, transmission: "Automatic", rate: 2800, color: "#a9afb0", bg: "#e9ebeb", shape: "sedan" },
+        { id: "land-cruiser", name: "Toyota Land Cruiser", category: "SUV", seats: 7, transmission: "Automatic", rate: 6500, color: "#b6a47c", bg: "#eee9dd", shape: "suv" },
+        { id: "vitara", name: "Suzuki Vitara", category: "SUV", seats: 5, transmission: "Manual", rate: 4200, color: "#718c96", bg: "#e6edef", shape: "suv" },
+        { id: "swift", name: "Suzuki Swift", category: "Economy", seats: 5, transmission: "Manual", rate: 1800, color: "#c97850", bg: "#f2e7de", shape: "compact" },
+        { id: "vitz", name: "Toyota Vitz", category: "Economy", seats: 5, transmission: "Automatic", rate: 1600, color: "#b8a452", bg: "#f0eddd", shape: "compact" }
+      ];
+
+      const carGrid = document.getElementById("carGrid");
+      const filterButtons = document.querySelectorAll(".filter-button");
+      const carSelect = document.getElementById("carSelect");
+      const daysInput = document.getElementById("rentalDays");
+      const dateInput = document.getElementById("pickupDate");
+      const estimatedTotal = document.getElementById("estimatedTotal");
+      const bookingForm = document.getElementById("bookingForm");
+      const bookingList = document.getElementById("bookingList");
+      const formMessage = document.getElementById("formMessage");
+      const storageNotice = document.getElementById("storageNotice");
+      let bookings = [];
+      let storageReady = true;
+
+      const money = amount => `ETB ${Number(amount).toLocaleString("en-ET")}`;
+      const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+
+      function vehicleIllustration(car) {
+        const roof = car.shape === "suv"
+          ? "M173 124 205 73c8-13 20-20 37-20h117c18 0 31 7 41 22l31 49"
+          : car.shape === "compact"
+            ? "M183 124 212 82c9-13 21-19 37-19h101c18 0 30 7 39 21l27 40"
+            : "M174 124 210 77c9-12 21-18 37-18h111c17 0 30 7 40 21l31 44";
+        const top = car.shape === "suv" ? 54 : car.shape === "compact" ? 63 : 59;
+        return `<svg viewBox="0 0 500 210" role="img" aria-label="${escapeHTML(car.name)} illustration" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="272" cy="166" rx="163" ry="12" fill="#21372b" fill-opacity=".12"/>
+          <path d="M108 130c10-5 28-9 47-11l18-2 30-47c11-18 27-26 49-26h106c23 0 39 9 51 28l29 46 26 5c13 3 21 11 21 25v13c0 11-8 17-20 17h-28a35 35 0 0 0-69 0H206a35 35 0 0 0-69 0h-24c-12 0-19-7-19-19v-11c0-10 5-16 14-18Z" fill="${car.color}"/>
+          <path d="${roof}" fill="${car.color}" stroke="${car.color}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M215 ${top + 12}c7-10 17-15 31-15h39v48H187l28-33Zm81-15h32c15 0 25 6 34 19l20 29h-86V${top - 3}" fill="#e1e5dc"/>
+          <path d="M291 ${top - 2}v51m-4 0v34m78-57 22 33" stroke="#344d3f" stroke-width="5"/>
+          <path d="M102 135c13-5 30-8 47-9m355 9 23 5" stroke="#f1ce8a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M119 144h21m381 0h15" stroke="#eff3e9" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="172" cy="165" r="28" fill="#202722"/><circle cx="172" cy="165" r="16" fill="#d6d8cf"/><circle cx="172" cy="165" r="7" fill="#879188"/>
+          <circle cx="407" cy="165" r="28" fill="#202722"/><circle cx="407" cy="165" r="16" fill="#d6d8cf"/><circle cx="407" cy="165" r="7" fill="#879188"/>
+        </svg>`;
+      }
+
+      function renderCars(category = "All") {
+        const visibleCars = category === "All" ? cars : cars.filter(car => car.category === category);
+        carGrid.innerHTML = visibleCars.map(car => `
+          <article class="car-card">
+            <div class="car-visual" style="--car-bg:${car.bg}">
+              <span class="category-tag">${car.category}</span>
+              ${vehicleIllustration(car)}
+            </div>
+            <div class="car-content">
+              <div class="car-heading">
+                <h3>${car.name}</h3>
+                <div class="price"><strong>${money(car.rate)}</strong><span>/ day</span></div>
+              </div>
+              <div class="car-specs">
+                <span class="car-spec"><span aria-hidden="true">♙</span> ${car.seats} seats</span>
+                <span class="car-spec"><span aria-hidden="true">⚙</span> ${car.transmission}</span>
+              </div>
+              <button class="button" type="button" data-book-car="${car.id}">Book this car <span aria-hidden="true">→</span></button>
+            </div>
+          </article>`).join("");
+      }
+
+      function updateEstimate() {
+        const car = cars.find(item => item.id === carSelect.value);
+        const days = Number(daysInput.value);
+        estimatedTotal.textContent = car && Number.isInteger(days) && days > 0
+          ? money(car.rate * days)
+          : "Choose a car";
+      }
+
+      function showFormMessage(message, type) {
+        formMessage.textContent = message;
+        formMessage.className = `message message-${type}`;
+      }
+
+      function renderBookings() {
+        if (bookings.length === 0) {
+          bookingList.innerHTML = '<div class="empty-bookings">Your saved bookings will appear here.<br>Choose a car to get started.</div>';
+          return;
+        }
+        bookingList.innerHTML = bookings.map(booking => `
+          <article class="booking-item">
+            <div class="booking-top">
+              <h3>${escapeHTML(booking.customerName)} · ${escapeHTML(booking.carName)}</h3>
+              <span class="booking-total">${money(booking.total)}</span>
+            </div>
+            <p class="booking-meta">${escapeHTML(booking.pickupDate)} · ${booking.days} ${booking.days === 1 ? "day" : "days"} · ${escapeHTML(booking.phone)}</p>
+            <button class="cancel-button" type="button" data-cancel-booking="${escapeHTML(booking.id)}" aria-label="Cancel booking for ${escapeHTML(booking.customerName)}">Cancel booking</button>
+          </article>`).join("");
+      }
+
+      function announceStorageProblem(message) {
+        storageNotice.textContent = message;
+        storageNotice.hidden = false;
+        document.getElementById("submitBooking").disabled = true;
+      }
+
+      function loadBookings() {
+        try {
+          const stored = window.localStorage.getItem(STORAGE_KEY);
+          if (stored === null) return;
+          const parsed = JSON.parse(stored);
+          if (!Array.isArray(parsed)) throw new Error("Saved booking data is not a list.");
+          bookings = parsed;
+        } catch (error) {
+          console.error("Could not read saved car-rental bookings.", error);
+          storageReady = false;
+          announceStorageProblem("Saved bookings could not be read in this browser. To protect your existing data, booking changes are disabled.");
+        }
+      }
+
+      function saveBookings(nextBookings) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextBookings));
+          bookings = nextBookings;
+          renderBookings();
+          return true;
+        } catch (error) {
+          console.error("Could not save car-rental bookings.", error);
+          showFormMessage("This browser could not save your booking. Please check its storage settings and try again.", "error");
+          return false;
+        }
+      }
+
+      function localDateString(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function setSelectedCar(carId) {
+        carSelect.value = carId;
+        updateEstimate();
+      }
+
+      carGrid.addEventListener("click", event => {
+        const button = event.target.closest("[data-book-car]");
+        if (!button) return;
+        setSelectedCar(button.dataset.bookCar);
+        document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("customerName").focus({ preventScroll: true });
+      });
+
+      document.getElementById("categoryFilters").addEventListener("click", event => {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+        filterButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        renderCars(button.dataset.category);
+      });
+
+      carSelect.addEventListener("change", updateEstimate);
+      daysInput.addEventListener("input", updateEstimate);
+      bookingList.addEventListener("click", event => {
+        const button = event.target.closest("[data-cancel-booking]");
+        if (!button || !storageReady) return;
+        saveBookings(bookings.filter(booking => booking.id !== button.dataset.cancelBooking));
+      });
+
+      bookingForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!storageReady) return;
+        if (!bookingForm.reportValidity()) return;
+        const car = cars.find(item => item.id === carSelect.value);
+        const days = Number(daysInput.value);
+        if (!car || !Number.isInteger(days) || days < 1 || days > 365) {
+          showFormMessage("Please choose a car and enter a valid number of days.", "error");
+          return;
+        }
+        const booking = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          customerName: document.getElementById("customerName").value.trim(),
+          phone: document.getElementById("customerPhone").value.trim(),
+          carId: car.id,
+          carName: car.name,
+          pickupDate: dateInput.value,
+          days,
+          total: car.rate * days
+        };
+        if (!booking.customerName || !booking.phone || !booking.pickupDate) {
+          showFormMessage("Please fill in each field before saving your booking.", "error");
+          return;
+        }
+        if (booking.phone.replace(/\D/g, "").length < 7) {
+          showFormMessage("Please enter a phone number with at least 7 digits.", "error");
+          return;
+        }
+        if (!saveBookings([booking, ...bookings])) return;
+        bookingForm.reset();
+        dateInput.min = localDateString(new Date());
+        daysInput.value = "1";
+        updateEstimate();
+        showFormMessage("Your booking has been saved on this device.", "success");
+      });
+
+      cars.forEach(car => {
+        const option = document.createElement("option");
+        option.value = car.id;
+        option.textContent = `${car.name} — ${money(car.rate)} / day`;
+        carSelect.append(option);
+      });
+      dateInput.min = localDateString(new Date());
+      loadBookings();
+      renderCars();
+      renderBookings();
+      updateEstimate();
+    })();
+  </script>
+</body>
+</html>
